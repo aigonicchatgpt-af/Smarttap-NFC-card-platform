@@ -1,0 +1,23 @@
+services:
+
+  backend:
+    build:
+      context: ./smarttap-backend
+      dockerfile: Dockerfile
+    container_name: smarttap-backend
+    env_file:
+      - ./smarttap-backend/.env.docker
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./smarttap-frontend
+      dockerfile: Dockerfile
+    container_name: smarttap-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
