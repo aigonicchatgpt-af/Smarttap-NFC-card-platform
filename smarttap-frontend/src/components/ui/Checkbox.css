@@ -1,0 +1,153 @@
+.smart-checkbox-group {
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    gap: 7px;
+}
+
+.smart-checkbox-label {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 11px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.smart-checkbox-control {
+    position: relative;
+    display: inline-grid;
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    place-items: center;
+}
+
+.smart-checkbox-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    opacity: 0;
+    clip: rect(0, 0, 0, 0);
+}
+
+.smart-checkbox-box {
+    position: relative;
+    display: inline-grid;
+    width: 20px;
+    height: 20px;
+    place-items: center;
+    color: var(--color-text-white);
+    background: linear-gradient( 180deg, #ffffff 0%, var(--color-soft-violet) 100%);
+    border: 1.5px solid var(--color-border-purple);
+    border-radius: 7px;
+    box-shadow: 0 4px 12px rgba(14, 11, 47, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.smart-checkbox-box::after {
+    position: absolute;
+    inset: -5px;
+    z-index: -1;
+    content: "";
+    background: rgba(108, 59, 255, 0.14);
+    border-radius: 10px;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.smart-checkbox-check {
+    opacity: 0;
+    transform: scale(0.45) rotate(-10deg);
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.smart-checkbox-label:hover .smart-checkbox-box {
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 7px 18px rgba(108, 59, 255, 0.13);
+}
+
+.smart-checkbox-input:focus-visible+.smart-checkbox-box::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.smart-checkbox-input:checked+.smart-checkbox-box {
+    background: var(--gradient-primary);
+    border-color: transparent;
+    box-shadow: 0 7px 18px rgba(108, 59, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.smart-checkbox-input:checked+.smart-checkbox-box .smart-checkbox-check {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+.smart-checkbox-input:checked+.smart-checkbox-box::after {
+    opacity: 0.6;
+    transform: scale(1);
+}
+
+.smart-checkbox-input:active+.smart-checkbox-box {
+    transform: scale(0.92);
+}
+
+.smart-checkbox-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 3px;
+}
+
+.smart-checkbox-title {
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.smart-checkbox-description {
+    max-width: 360px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.smart-checkbox-error {
+    padding-left: 31px;
+    color: var(--color-danger);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.smart-checkbox-group--error .smart-checkbox-box {
+    border-color: rgba(239, 68, 68, 0.72);
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.06);
+}
+
+.smart-checkbox-group--error .smart-checkbox-title {
+    color: var(--color-danger);
+}
+
+.smart-checkbox-group--disabled {
+    pointer-events: none;
+    opacity: 0.54;
+}
+
+.smart-checkbox-group--disabled .smart-checkbox-label {
+    cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .smart-checkbox-box,
+    .smart-checkbox-box::after,
+    .smart-checkbox-check {
+        transition: none;
+    }
+}

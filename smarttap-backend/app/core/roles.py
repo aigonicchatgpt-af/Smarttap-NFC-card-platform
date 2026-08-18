@@ -1,0 +1,7 @@
+SUPER_ADMIN = "Super Admin"
+COMPANY_ADMIN = "Company Admin"
+MANAGER = "Manager"
+EMPLOYEE = "Employee"
+SALES = "Sales"
+HR = "HR"
+SUPPORT = "Support"

@@ -1,0 +1,235 @@
+.ui-input,
+.ui-input *,
+.ui-input *::before,
+.ui-input *::after {
+  box-sizing: border-box;
+}
+
+.ui-input {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ui-input--full {
+  width: 100%;
+}
+
+.ui-input__label {
+  display: inline-flex;
+  width: fit-content;
+  margin: 0;
+  align-items: center;
+  gap: 5px;
+  color: #17122f;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+.ui-input__label strong {
+  color: #ef476f;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.ui-input__control {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 58px;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 92% 0%,
+      rgba(108, 59, 255, 0.07),
+      transparent 36%
+    ),
+    linear-gradient(
+      145deg,
+      #ffffff,
+      #faf8ff
+    );
+  border: 1.5px solid #ded7e9;
+  border-radius: 17px;
+  box-shadow:
+    0 10px 24px rgba(14, 11, 47, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.ui-input__control:focus-within {
+  background: #ffffff;
+  border-color: #7650f5;
+  box-shadow:
+    0 0 0 5px rgba(108, 59, 255, 0.1),
+    0 16px 34px rgba(108, 59, 255, 0.11);
+  transform: translateY(-2px);
+}
+
+.ui-input__field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  margin: 0;
+  padding: 0 17px;
+  flex: 1;
+  color: #17122f;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.ui-input__field::placeholder {
+  color: #aaa4b4;
+  font-weight: 650;
+  opacity: 1;
+}
+
+.ui-input__left-icon,
+.ui-input__right-icon {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  color: #7248e6;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.ui-input__left-icon {
+  left: 10px;
+}
+
+.ui-input__right-icon {
+  right: 10px;
+}
+
+.ui-input:has(.ui-input__left-icon)
+  .ui-input__field {
+  padding-left: 53px;
+}
+
+.ui-input:has(.ui-input__right-icon)
+  .ui-input__field,
+.ui-input:has(.ui-input__password-toggle)
+  .ui-input__field {
+  padding-right: 53px;
+}
+
+.ui-input__password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  z-index: 3;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  padding: 0;
+  place-items: center;
+  color: #746d80;
+  background: rgba(108, 59, 255, 0.07);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.ui-input__password-toggle:hover {
+  color: #6030df;
+  background: rgba(108, 59, 255, 0.13);
+  border-color: rgba(108, 59, 255, 0.16);
+}
+
+.ui-input__password-toggle:focus-visible {
+  outline: 3px solid rgba(108, 59, 255, 0.18);
+}
+
+.ui-input__message {
+  display: inline-flex;
+  margin: 0;
+  align-items: center;
+  gap: 6px;
+  color: #81798c;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.ui-input__message--error {
+  color: #d93f55;
+  font-weight: 800;
+}
+
+.ui-input--error .ui-input__control {
+  background: #fff8fa;
+  border-color: #ef6075;
+  box-shadow:
+    0 0 0 4px rgba(239, 96, 117, 0.08),
+    0 12px 26px rgba(239, 71, 111, 0.07);
+}
+
+.ui-input--disabled {
+  opacity: 0.62;
+}
+
+.ui-input--disabled .ui-input__control {
+  cursor: not-allowed;
+  background: #f1eef5;
+  box-shadow: none;
+}
+
+.ui-input__field:-webkit-autofill,
+.ui-input__field:-webkit-autofill:hover,
+.ui-input__field:-webkit-autofill:focus {
+  -webkit-text-fill-color: #17122f;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+}
+
+@media (max-width: 560px) {
+  .ui-input__label {
+    font-size: 13px;
+  }
+
+  .ui-input__control,
+  .ui-input__field {
+    min-height: 54px;
+  }
+
+  .ui-input__control {
+    border-radius: 15px;
+  }
+
+  .ui-input__field {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-input__control,
+  .ui-input__password-toggle {
+    transition: none;
+  }
+}

@@ -1,0 +1,360 @@
+.smart-input,
+.smart-input *,
+.smart-input *::before,
+.smart-input *::after {
+    box-sizing: border-box;
+}
+
+.smart-input {
+    position: relative !important;
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 9px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+
+.smart-input--full {
+    width: 100% !important;
+}
+
+
+/* ==================================================
+   LABEL
+================================================== */
+
+.smart-input__label {
+    position: static !important;
+    display: inline-flex !important;
+    width: fit-content !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: center !important;
+    gap: 5px !important;
+    color: #29223c !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+    line-height: 1.35 !important;
+    letter-spacing: -0.012em !important;
+}
+
+.smart-input__label span {
+    display: inline !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: inherit !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.smart-input__label strong {
+    display: inline !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #ef476f !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+}
+
+
+/* ==================================================
+   SHELL
+================================================== */
+
+.smart-input__shell {
+    position: relative !important;
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 58px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: center !important;
+    overflow: hidden !important;
+    background: radial-gradient( circle at 90% 0%, rgba(108, 59, 255, 0.07), transparent 34%), linear-gradient( 145deg, #ffffff 0%, #fbf9ff 100%) !important;
+    border: 1.5px solid #ded7e9 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 10px 25px rgba(14, 11, 47, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+    isolation: isolate !important;
+    transition: border-color 200ms ease, box-shadow 200ms ease, background 200ms ease, transform 200ms ease !important;
+}
+
+.smart-input__shell::before {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+    content: "" !important;
+    background: linear-gradient( 115deg, transparent 0%, rgba(108, 59, 255, 0.05) 50%, transparent 100%) !important;
+    opacity: 0 !important;
+    transition: opacity 200ms ease !important;
+}
+
+.smart-input__shell:focus-within {
+    background: radial-gradient( circle at 88% 0%, rgba(108, 59, 255, 0.11), transparent 38%), #ffffff !important;
+    border-color: #7650f5 !important;
+    box-shadow: 0 0 0 5px rgba(108, 59, 255, 0.1), 0 17px 34px rgba(108, 59, 255, 0.11), inset 0 1px 0 #ffffff !important;
+    transform: translateY(-2px) !important;
+}
+
+.smart-input__shell:focus-within::before {
+    opacity: 1 !important;
+}
+
+
+/* ==================================================
+   FIELD
+================================================== */
+
+.smart-input__field {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 58px !important;
+    height: 58px !important;
+    margin: 0 !important;
+    padding: 0 17px !important;
+    flex: 1 1 auto !important;
+    color: #17112f !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    letter-spacing: -0.01em !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+}
+
+.smart-input:has(.smart-input__icon--left) .smart-input__field {
+    padding-left: 54px !important;
+}
+
+.smart-input:has(.smart-input__icon--right) .smart-input__field,
+.smart-input:has(.smart-input__password-button) .smart-input__field,
+.smart-input:has(.smart-input__success-icon) .smart-input__field {
+    padding-right: 54px !important;
+}
+
+.smart-input__field::placeholder {
+    color: #aaa4b4 !important;
+    font-weight: 650 !important;
+    opacity: 1 !important;
+}
+
+.smart-input__field:-webkit-autofill,
+.smart-input__field:-webkit-autofill:hover,
+.smart-input__field:-webkit-autofill:focus {
+    -webkit-text-fill-color: #17112f !important;
+    box-shadow: 0 0 0 1000px #ffffff inset !important;
+    transition: background-color 9999s ease-out !important;
+}
+
+
+/* ==================================================
+   ICONS
+================================================== */
+
+.smart-input__icon {
+    position: absolute !important;
+    top: 50% !important;
+    z-index: 3 !important;
+    display: grid !important;
+    width: 36px !important;
+    height: 36px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    place-items: center !important;
+    color: #7147e7 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    pointer-events: none !important;
+    transform: translateY(-50%) !important;
+    transition: color 190ms ease, background 190ms ease, transform 190ms ease !important;
+}
+
+.smart-input__icon--left {
+    left: 10px !important;
+}
+
+.smart-input__icon--right {
+    right: 10px !important;
+}
+
+.smart-input__shell:focus-within .smart-input__icon--left {
+    color: #5e2fdf !important;
+    background: rgba(108, 59, 255, 0.08) !important;
+    transform: translateY(-50%) scale(1.05) !important;
+}
+
+.smart-input__password-button {
+    position: absolute !important;
+    top: 50% !important;
+    right: 10px !important;
+    z-index: 4 !important;
+    display: grid !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    place-items: center !important;
+    color: #7e768d !important;
+    background: rgba(108, 59, 255, 0.06) !important;
+    border: 1px solid transparent !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    transform: translateY(-50%) !important;
+}
+
+.smart-input__password-button:hover {
+    color: #6533e9 !important;
+    background: rgba(108, 59, 255, 0.12) !important;
+    border-color: rgba(108, 59, 255, 0.16) !important;
+}
+
+.smart-input__success-icon {
+    position: absolute !important;
+    top: 50% !important;
+    right: 14px !important;
+    z-index: 4 !important;
+    display: grid !important;
+    place-items: center !important;
+    color: #15a36b !important;
+    transform: translateY(-50%) !important;
+}
+
+
+/* ==================================================
+   MESSAGES
+================================================== */
+
+.smart-input__message {
+    display: inline-flex !important;
+    width: fit-content !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: center !important;
+    gap: 6px !important;
+    color: #81798c !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.45 !important;
+}
+
+.smart-input__message--error {
+    color: #d93f55 !important;
+    font-weight: 800 !important;
+}
+
+.smart-input__message--success {
+    color: #168a5c !important;
+    font-weight: 800 !important;
+}
+
+
+/* ==================================================
+   STATES
+================================================== */
+
+.smart-input--error .smart-input__shell {
+    background: linear-gradient( 145deg, #ffffff, #fff7f9) !important;
+    border-color: #ef6075 !important;
+    box-shadow: 0 0 0 4px rgba(239, 96, 117, 0.08), 0 13px 28px rgba(239, 71, 111, 0.08) !important;
+}
+
+.smart-input--success .smart-input__shell {
+    background: linear-gradient( 145deg, #ffffff, #f4fff9) !important;
+    border-color: #70d1a8 !important;
+}
+
+.smart-input--disabled {
+    opacity: 0.62 !important;
+}
+
+.smart-input--disabled .smart-input__shell {
+    cursor: not-allowed !important;
+    background: #f1eef5 !important;
+    box-shadow: none !important;
+}
+
+
+/* ==================================================
+   DARK SURFACE
+================================================== */
+
+.dark-surface .smart-input__label {
+    color: #ffffff !important;
+}
+
+.dark-surface .smart-input__shell {
+    background: radial-gradient( circle at 90% 0%, rgba(168, 85, 247, 0.16), transparent 35%), rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.dark-surface .smart-input__field {
+    color: #ffffff !important;
+}
+
+.dark-surface .smart-input__field::placeholder {
+    color: rgba(255, 255, 255, 0.56) !important;
+}
+
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 560px) {
+    .smart-input__label {
+        font-size: 13px !important;
+    }
+    .smart-input__shell {
+        min-height: 54px !important;
+        border-radius: 16px !important;
+    }
+    .smart-input__field {
+        min-height: 54px !important;
+        height: 54px !important;
+        font-size: 14px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .smart-input__shell,
+    .smart-input__shell::before,
+    .smart-input__icon,
+    .smart-input__password-button {
+        transition: none !important;
+    }
+}
